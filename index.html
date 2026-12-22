@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把配乐、旁白和字幕分开交给下一位剪辑师</title>
+<meta name="description" content="在 Windows 上用 Codex 做可继续编辑的剪映工程。先听一段配乐怎样给旁白让位，改三条字幕，再把视频、分轨和时间线交给下一位剪辑师。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 8h28M3 26h28M5 17h3l2-6 3 12 4-15 3 16 3-11 2 4h5" stroke="var(--ink)" stroke-width="2"/><path d="M17 3v28" stroke="var(--accent)" stroke-width="2"/></svg><span>Jianying · 剪映</span></a>
+<div class="links"><a href="#listen"><span lang="zh-CN" class="zh">分轨试听</span><span lang="en" class="en">Listen</span></a><a href="#edit"><span lang="zh-CN" class="zh">改字幕</span><span lang="en" class="en">Edit cues</span></a><a href="#score"><span lang="zh-CN" class="zh">读乐谱</span><span lang="en" class="en">Score</span></a><a href="#find"><span lang="zh-CN" class="zh">查用法</span><span lang="en" class="en">Reference</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/jianying-draft-collab" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section class="shell jy-hero" id="listen">
+ <div class="jy-title">
+  <div><span class="eyebrow">Jianying Draft Collaboration　/　Windows</span>
+  <h1><span lang="zh-CN" class="zh">旁白停了，</span><span lang="en" class="en">When speech pauses,</span><br><span lang="zh-CN" class="zh">配乐该多快回来？</span><span lang="en" class="en">when should music rise?</span></h1></div>
+  <div><p class="lede"><span lang="zh-CN" class="zh">用 Codex 做剪映工程，交给同事后，画面、声音和字幕都能分开改。先听 12 秒的短片配乐，再试着单独改一句字幕。</span><span lang="en" class="en">Use Codex to hand off a Jianying project with editable clips, stems and subtitles. Compare twelve seconds of music, then change a caption without touching the audio.</span></p>
+  <a href="#edit"><span lang="zh-CN" class="zh">改一句字幕</span><span lang="en" class="en">Edit a cue</span> ↓</a>　<a href="#take"><span lang="zh-CN" class="zh">取完整素材</span><span lang="en" class="en">Get all files</span> ↓</a></div>
+ </div>
+ <div class="jy-desk">
+  <div class="jy-line jy-transport">
+   <div><button class="jy-play" id="jyPlay"></button><output id="jyTime" aria-live="off">00.00 / 12.00 s</output></div>
+   <div><label for="jyVolume"><span lang="zh-CN" class="zh">音量</span><span lang="en" class="en">Volume</span></label><input id="jyVolume" type="range" min="0" max="100" value="30"></div>
+   <span class="jy-tech">48 kHz　/　<span lang="zh-CN" class="zh">合成测试音</span><span lang="en" class="en">Synthetic tones</span></span>
+  </div>
+  <div class="jy-tracks" role="group" data-label="单独听一条轨道|Solo a track">
+   <button data-stem="mix"><span><span lang="zh-CN" class="zh">参考混音</span><span lang="en" class="en">Full mix</span></span><svg viewBox="0 0 960 62" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+   <button data-stem="activity"><span><span lang="zh-CN" class="zh">测试音</span><span lang="en" class="en">Tone</span></span><svg viewBox="0 0 960 62" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+   <button data-stem="bgm"><span><span lang="zh-CN" class="zh">避让配乐</span><span lang="en" class="en">Ducked music</span></span><svg viewBox="0 0 960 62" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+   <button data-stem="original"><span><span lang="zh-CN" class="zh">原曲片段</span><span lang="en" class="en">Original</span></span><svg viewBox="0 0 960 62" preserveAspectRatio="none" aria-hidden="true"></svg></button>
+   <div class="jy-seek"><label for="jyScrub"><span lang="zh-CN" class="zh">定位</span><span lang="en" class="en">Seek</span></label><div><input id="jyScrub" type="range" min="0" max="12000" step="10" value="0"><div class="jy-line"><span>0 s</span><span>3</span><span>6</span><span>9</span><span>12 s</span></div></div></div>
+  </div>
+  <audio id="jyMedia" src="lesson/import/mix.wav" preload="metadata"></audio>
+  <div class="jy-status"><b id="jyTrack"></b><p id="jyDescription"></p><span id="jyError" role="status"></span></div>
+ </div>
+ <div class="jy-try">
+  <div><b><span lang="zh-CN" class="zh">点轨道切换试听</span><span lang="en" class="en">Select a track to compare</span></b><p><span lang="zh-CN" class="zh">用测试音代替人声，保留切换时的播放位置。每根线表示 50 毫秒内的峰值，四轨共用平方根刻度。原曲音量较大，先调低音量。</span><span lang="en" class="en">Tones stand in for speech. Switching tracks keeps the playhead in place. Each line is a 50 ms peak on a shared square-root scale. Lower the volume before switching to the louder original.</span></p></div>
+  <button data-audition="1.80"><b>02.25 s　↗</b><span><span lang="zh-CN" class="zh">听短停顿</span><span lang="en" class="en">Brief pause</span></span></button>
+  <button data-audition="3.10"><b>03.50 s　↗</b><span><span lang="zh-CN" class="zh">听长间隔</span><span lang="en" class="en">Longer gap</span></span></button>
+  <button data-audition="7.40"><b>08.00 s　↗</b><span><span lang="zh-CN" class="zh">听再次避让</span><span lang="en" class="en">Music dips</span></span></button>
+ </div>
+</section>
+<section id="edit" class="tint"><div class="shell breath">
+ <div class="end-title"><div><span class="eyebrow">SRT　/　UTF-8</span><h2><span lang="zh-CN" class="zh">换字幕，保留原节奏</span><span lang="en" class="en">New words, same timing</span></h2></div>
+ <p><span lang="zh-CN" class="zh">三段测试音已经对好时间。改写下方的文字，听一听起点，再把 SRT 保存到自己的工作副本。每条一行，最多 14 个字符。</span><span lang="en" class="en">Three cues already match the tones. Revise a line, listen from its start and save the SRT in a working copy. Use up to 14 characters per cue.</span></p></div>
+ <div class="jy-edit">
+  <div><div id="jyCues"></div>
+  <div class="actions"><button id="jyExport" class="cta primary"><span lang="zh-CN" class="zh">保存字幕</span><span lang="en" class="en">Save captions</span> ↓</button><button id="jyReset" class="textlink"><span lang="zh-CN" class="zh">恢复样例</span><span lang="en" class="en">Restore sample</span></button></div>
+  <p id="jyFeedback" role="status"></p></div>
+  <div class="jy-sheet">
+   <div class="jy-line"><b>captions.srt</b><span>00:00:12,000</span></div>
+   <pre tabindex="0" id="jySrt" data-label="字幕预览|SRT preview"></pre>
+   <p><span lang="zh-CN" class="zh">文字只在当前页面处理。切换语言保留当前内容，刷新前请先保存。</span><span lang="en" class="en">Edits stay on this page and survive a language switch. Save before reloading.</span></p>
+  </div>
+ </div>
+</div></section>
+<section class="shell breath" id="score">
+ <div class="end-title">
+  <div><span class="eyebrow"><span lang="zh-CN" class="zh">原创乐谱</span><span lang="en" class="en">Original score</span>　/　80 BPM　/　4 ⁄ 4</span><h2>A Small Clear Question</h2></div>
+  <p><span lang="zh-CN" class="zh">钢琴先问，马林巴接过旋律，弦乐托住和声。练习用了开头四小节。在这里听完全部十二小节和四秒尾音。</span><span lang="en" class="en">Piano opens the phrase, marimba answers and strings support the harmony. The exercise uses the first four bars. Here are all twelve bars and the four-second tail.</span></p>
+ </div>
+ <div class="jy-roll">
+  <div class="jy-score-nav"><span><span lang="zh-CN" class="zh">声部</span><span lang="en" class="en">Parts</span></span>
+   <button data-bars="0">01–04　<span lang="zh-CN" class="zh">展开</span><span lang="en" class="en">Open</span></button><button data-bars="12">05–08　<span lang="zh-CN" class="zh">应答</span><span lang="en" class="en">Answer</span></button><button data-bars="24">09–12　<span lang="zh-CN" class="zh">回归</span><span lang="en" class="en">Return</span></button>
+  </div>
+  <div id="jyParts"></div><div class="jy-chords" id="jyChords"></div>
+ </div>
+ <div class="jy-line jy-score-links">
+  <audio id="jyOriginal" controls preload="metadata" src="lesson/music.mp3" aria-label="A Small Clear Question"></audio>
+  <a href="lesson/score.json" download="music-demo-score.json"><span lang="zh-CN" class="zh">下载完整乐谱</span><span lang="en" class="en">Download score</span> ↓</a><button class="textlink" data-prompt="score"><span lang="zh-CN" class="zh">复制乐谱复核任务</span><span lang="en" class="en">Copy a score check</span> ↗</button>
+ </div>
+ <p class="jy-small"><span lang="zh-CN" class="zh">条块标记起拍和持续拍数，纵向位置表示音高。点上方乐段试听，末尾四秒为乐器余音。</span><span lang="en" class="en">Each mark encodes onset and length in beats. Its height represents pitch. Select a section to play it. The final four seconds let the instruments decay.</span></p>
+</section>
+<section class="jy-take" id="take"><div class="shell breath">
+ <div class="end-title"><div><span class="eyebrow"><span lang="zh-CN" class="zh">可移交的练习素材</span><span lang="en" class="en">Portable exercise</span>　/　6.14 MB</span><h2><span lang="zh-CN" class="zh">下一位剪辑师拿到什么？</span><span lang="en" class="en">What can the next editor change?</span></h2></div>
+ <p><span lang="zh-CN" class="zh">两段静音测试画面、一份混音、两条独立音轨、标题与字幕，加三份清单。所有引用都在新目录内。实际导入、保存和重开由目标设备验证。</span><span lang="en" class="en">Two silent test clips, the mix, two stems, a title and captions, plus three records. Media paths stay inside the folder. Verify import, save and reopen in the target editor.</span></p></div>
+ <div class="jy-handoff">
+  <div><div class="jy-line"><b>PowerShell　/　Python 3.11+</b><button id="jyCommands"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy commands</span></button></div>
+   <pre id="jyCode">git clone https://github.com/yuxuan6426/jianying-draft-collab.git
+cd jianying-draft-collab
+python tools/lesson.py --fetch .local/jy-lesson
+python tools/lesson.py --check .local/jy-lesson</pre>
+   <p><span lang="zh-CN" class="zh">已有当前源码时运行最后两行。下载命令联网校验全部文件，检查命令离线运行。保留原目录，编辑时另建副本。</span><span lang="en" class="en">Run the last two lines from an existing current checkout. Fetch verifies the files online. Check works offline. Keep the original and edit a copy.</span></p>
+   <a id="jyHandbook"></a>
+  </div>
+  <div><h3><span lang="zh-CN" class="zh">先对齐起点</span><span lang="en" class="en">Line up the stems</span></h3>
+   <p><span lang="zh-CN" class="zh">用两条分轨替换参考混音，起点同为零。混音与分轨一起播放会叠加声音。视频第 180 帧切换。</span><span lang="en" class="en">Start both stems at zero and mute the reference mix to avoid doubling the audio. Cut to the second clip at frame 180.</span></p>
+   <div class="jy-numbers"><div><b id="jyGap"></b><span><span lang="zh-CN" class="zh">活动窗口电平差 P10</span><span lang="en" class="en">Active gap P10</span></span></div><div><b id="jyPeak"></b><span><span lang="zh-CN" class="zh">混音真峰值</span><span lang="en" class="en">Mix true peak</span></span></div></div>
+   <p><span lang="zh-CN" class="zh">每 500 毫秒比较测试音与配乐，数值来自这次合成样例。请单独确认实际听感。</span><span lang="en" class="en">The fixture compares the tone and music over active 500 ms windows. Judge the listening experience separately.</span></p>
+   <div class="actions"><a href="lesson/lesson.json"><span lang="zh-CN" class="zh">看实测值</span><span lang="en" class="en">Measurements</span> ↗</a><a href="lesson/import/timeline.csv" download="timeline.csv"><span lang="zh-CN" class="zh">取剪接点</span><span lang="en" class="en">Edit list</span> ↓</a><a href="lesson/demo.mp4"><span lang="zh-CN" class="zh">原版测试短片</span><span lang="en" class="en">Earlier test clip</span> ↗</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/jianying-draft-collab">README</a></p></noscript>
+</body></html>

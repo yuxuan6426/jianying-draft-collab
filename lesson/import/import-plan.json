@@ -1,0 +1,29 @@
+{
+  "label": "Synthetic tone and test pattern. No speech or editor UI.",
+  "duration_us": 12000000,
+  "fps": 30,
+  "width": 320,
+  "height": 180,
+  "video": [
+    {
+      "number": 1,
+      "file": "video/01-picture.mp4",
+      "start_us": 0,
+      "end_us": 6000000,
+      "speed": 1,
+      "sha256": "8b4f1e3fe9f0c624d1fd7fff611a83262061c354ac30dfaa5f74d6bf0faf0fea"
+    },
+    {
+      "number": 2,
+      "file": "video/02-picture.mp4",
+      "start_us": 6000000,
+      "end_us": 12000000,
+      "speed": 1,
+      "sha256": "6755a6b03c2b5086a7657379788d60bc5c623cda659a522e6a9e3c474704c2cf"
+    }
+  ],
+  "audio": "mix.wav",
+  "editable_title": "text/zh/title.srt",
+  "editable_subtitles": "text/zh/captions.srt",
+  "source_plan_sha256": "2f7b2e9a0c19f1466cfe03e8da951fc451da45a3bc9d70f12aa5bc6173babaa0"
+}

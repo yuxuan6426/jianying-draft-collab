@@ -1,0 +1,15 @@
+# jianying-draft-collab
+
+> Build editable Jianying projects with Codex on Windows. Hear the music make space for narration, revise three cues and pass the clips, stems and edit points to another editor.
+
+- [Repository](https://github.com/yuxuan6426/jianying-draft-collab)
+- [中英文任务指南](https://yuxuan6426.github.io/jianying-draft-collab/)
+- [English guide](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/jianying-draft-collab/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/jianying-draft-collab/agent.json)
+- [Extended context](https://yuxuan6426.github.io/jianying-draft-collab/llms-full.txt)
+
+在 Windows 上用 Codex 做可继续编辑的剪映工程。先听一段配乐怎样给旁白让位，改三条字幕，再把视频、分轨和时间线交给下一位剪辑师。
+
+Python 3.11+ · python tools/reuse.py list · python tools/reuse.py show score
+只使用仓库公开样例。保留用户素材、草稿、工具与凭据，不启动编辑器或云服务。 Work only with the public exercise. Preserve personal media, drafts, tools and credentials. Leave the editor and cloud services closed.
