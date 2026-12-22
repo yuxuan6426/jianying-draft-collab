@@ -14,6 +14,11 @@ Music uses the original public score and selected CC0 VCSL/VSCO samples through
 the pinned renderer. No personal experiment footage, textbook pages or saved
 user drafts are included.
 
+The [twelve-second listening exercise](../lesson.en.md) uses a four-bar excerpt
+of the public MP3, three generated tones and two silent FFmpeg test patterns.
+Its timing, text and media are distinct from the older demo.mp4 smoke test.
+See the [ten-file inventory](lesson-files.json) for their exact bytes.
+
 Original project sample code and assets are offered under the repository MIT
 license to the extent the maintainer owns rights. The recordings retain CC0;
 third-party tools retain their respective terms. The generated illustrations'

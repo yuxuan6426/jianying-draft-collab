@@ -1,6 +1,14 @@
 # Validation / 验证记录
 
-Release: **0.1.0** · Date: **2026-11-15**
+## Source checks · 2026-12-22
+
+The [public exercise](lesson.en.md) and [中文练习](lesson.md) use synthetic tones and the first four bars of the original score. Two independent builds matched all ten files byte for byte. The 12 s reference contains 576,000 samples per channel at 48 kHz. The original activity WAV stayed byte-identical. The exercise is separate from the historical release smoke below.
+
+- Windows x64, pinned CPython 3.11.16 and FFmpeg 8.1.2. 93 runtime tests and 10 installer cases passed using synthetic or isolated fixtures. The core check included three FFmpeg-dependent tests.
+- The [Pillow 13.0.0 lock](../skills/jianying-draft-collab/assets/runtime/requirements-core.lock) retains an upstream [ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). Project image processing does not call ImageMath. Recheck the [published releases](https://pypi.org/project/pillow/) before a future update. The old Conda export is retained for provenance only.
+- No live cloud, native editor, device registration or Windows VM acceptance is implied. Check the latest editor separately on each recipient device.
+
+## Release: **0.1.0** · Date: **2026-11-15**
 
 Evidence is scoped to the machine and command that produced it. A configured
 key, installed dependency or version number is not a successful service or editor

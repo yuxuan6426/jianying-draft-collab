@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "files": {
+    "import-plan.json": {
+      "bytes": 835,
+      "sha256": "c489f9784c1dce67ab0839c1e0cca5209ac1b9a992b96f07e650f5a29a56e016"
+    },
+    "mix.wav": {
+      "bytes": 2304044,
+      "sha256": "1fed1e52a6f5b27a5f9f1d35e5d45f9a864c11edabcdda48b2509b2777e46ceb"
+    },
+    "stems/bgm.wav": {
+      "bytes": 2304044,
+      "sha256": "d6835db385ecc2d25d92363051f568b8ebced50dc6b7faae6721c1ba64afb99d"
+    },
+    "stems/dialogue.wav": {
+      "bytes": 1152044,
+      "sha256": "8edf70649fe66653135841a54c07831036ea64991e2205db8239a4ed3d7cf684"
+    },
+    "text/zh/captions.srt": {
+      "bytes": 169,
+      "sha256": "c4a44a5292f99867515f04a1abf9c48260b94352b5d93d2c7f5919c276465ca2"
+    },
+    "text/zh/title.srt": {
+      "bytes": 57,
+      "sha256": "3cb6294964cd94942722875a6168ae13c020fe77a9de49bdeb1893a9e91e8770"
+    },
+    "timeline.csv": {
+      "bytes": 135,
+      "sha256": "34fa9b6798102ff45a22d0739f20368a07f623e8d10a42363037d334a60f8585"
+    },
+    "validation.json": {
+      "bytes": 888,
+      "sha256": "ec75a0728f2ea118f1ee5f07d09d3a5aa09cf6ee8f8f292e12c03e4aa7a4ce59"
+    },
+    "video/01-picture.mp4": {
+      "bytes": 185765,
+      "sha256": "8b4f1e3fe9f0c624d1fd7fff611a83262061c354ac30dfaa5f74d6bf0faf0fea"
+    },
+    "video/02-picture.mp4": {
+      "bytes": 190213,
+      "sha256": "6755a6b03c2b5086a7657379788d60bc5c623cda659a522e6a9e3c474704c2cf"
+    }
+  }
+}

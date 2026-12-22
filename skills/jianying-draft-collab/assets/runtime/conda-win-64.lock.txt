@@ -1,5 +1,5 @@
-# This file may be used to create an environment using:
-# $ conda create --name <env> --file <this file>
+# Historical v0.1.0 environment only. Its Pillow pin is outdated.
+# For current installations use the managed installer and requirements-core.lock.
 # platform: win-64
 # created-by: conda 25.11.1
 @EXPLICIT

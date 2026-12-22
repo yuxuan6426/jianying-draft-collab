@@ -1,7 +1,7 @@
-# Direct Python dependencies; base/transitive versions are in conda-win-64.lock.txt.
+# Direct runtime requirements. See requirements-core.lock for the managed install.
 requests==2.34.2
 python-dotenv==1.2.3
-Pillow==12.3.0
+Pillow==13.0.0
 PyYAML==6.0.3
 websockets==15.0.1
 pymediainfo==7.0.1

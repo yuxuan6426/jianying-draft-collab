@@ -8,9 +8,10 @@
       ]
     },
     "conda-win-64.lock.txt": {
-      "sha256": "8f28d82869f1b4da552d63814ca0ef322d11f3441766be4269c42f627e1bf68e",
+      "sha256": "6eede6a78f182df9505d330efde4c2df69f97ba627312f24bb6273421a05b71c",
       "previous_sha256": [
-        "77f120d33a3c81ca5c7e910a524e7e06d14a04877582eba62ed250b57d2e6063"
+        "77f120d33a3c81ca5c7e910a524e7e06d14a04877582eba62ed250b57d2e6063",
+        "8f28d82869f1b4da552d63814ca0ef322d11f3441766be4269c42f627e1bf68e"
       ]
     },
     "config.example.env": {
@@ -80,8 +81,9 @@
       ]
     },
     "requirements-core.lock": {
-      "sha256": "8d41bdea423b4543471374cced8e1447f41b225a9ecfe0d76e7929b0a511da41",
+      "sha256": "4f4d00a97e1086f3ff5ad3e7d5ecb8cc4868f7c11cbd7856e0339972d2ae7d06",
       "previous_sha256": [
+        "8d41bdea423b4543471374cced8e1447f41b225a9ecfe0d76e7929b0a511da41",
         "a38bddf824f28a115f96d16d54f89008db0bce03c3cd7735795417cf63b2fe48"
       ]
     },
@@ -92,8 +94,10 @@
       ]
     },
     "requirements-runtime.lock": {
-      "sha256": "ea6b12ed22310634f5db6a686cd56f60c7b39a46d30d1d2827ebb701a1049cd3",
-      "previous_sha256": []
+      "sha256": "a6cbba98ae775196aa2823b819606db7472e8923ccc26a1e5f60b05359efee87",
+      "previous_sha256": [
+        "ea6b12ed22310634f5db6a686cd56f60c7b39a46d30d1d2827ebb701a1049cd3"
+      ]
     },
     "requirements-video.lock": {
       "sha256": "4b81b6b6a549771115529e6900b9589835cdbfff0c6acf179aef53d283b744d5",
@@ -108,18 +112,21 @@
       ]
     },
     "run.ps1": {
-      "sha256": "b6d90414a184aab98ffcada6786b5a30be1ba54f57bbd3e5d2ef07974f26e9d9",
+      "sha256": "0ded701be9a1b0b292a918ece09870556f78d2c3a6d5887d75d517219dccd13a",
       "previous_sha256": [
         "23479a5ed45f9a23523baae47f286fdba91476469e6b7ad1decd3dc0462df603",
         "350ba4e64f6976f7479015df157a460e879665891c4cd99ec352c6d12f08e1fc",
         "9efcf7616ccbbd4701f7bfd1b7b45270f2f319fe1ba6744db22d6ba222a97ee7",
         "a876a7b475790da3f1662c1e54686fa00275f2db38e9561f5fba61f7512baea0",
+        "b6d90414a184aab98ffcada6786b5a30be1ba54f57bbd3e5d2ef07974f26e9d9",
         "df70a4d0624b9efada991d28a46ed8bb4548265f4695ba850813c319c8e20132"
       ]
     },
     "scripts/build_import_package.py": {
-      "sha256": "638643e5cb20b5cf21b05426e354b0ceb0b035e6151d1e7cdbb1049e8166d93a",
-      "previous_sha256": []
+      "sha256": "4f71c5b2b181d2ece1656ce87023a275750bf3fd9bbbe6a467cf2a2c628bd6e9",
+      "previous_sha256": [
+        "638643e5cb20b5cf21b05426e354b0ceb0b035e6151d1e7cdbb1049e8166d93a"
+      ]
     },
     "scripts/captions.py": {
       "sha256": "f3eb0cd8e4f61f2074300ac8d1f44edcc7e1095fc1e3f36eb56fb2baed91a728",
@@ -256,6 +263,10 @@
       "previous_sha256": [
         "9a9355a04f464776d7c458575d41fe65ae94e9594ec00b520411fb19904acca7"
       ]
+    },
+    "scripts/test_import_package.py": {
+      "sha256": "5c89ce62936454dbfc6e933ffb76a4975030beadc6f04595d852621589e0aa89",
+      "previous_sha256": []
     },
     "scripts/test_music.py": {
       "sha256": "e2300eb71a770ff2c4a5f0c2c74893c92a499d33b355dc6cdd01044df8db1cb5",

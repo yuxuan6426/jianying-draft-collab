@@ -3,7 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import subprocess
@@ -18,6 +18,35 @@ def sha(path):
     with open(path, 'rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
+def media_probe(media_bin=None):
+    # Match the managed runtime and its configured media source before legacy Conda.
+    from runtime_env import ROOT, configuration, configured_path, read
+    setting = (Path(media_bin).resolve() / 'ffprobe.exe' if media_bin is not None
+               else configuration().get('media', {}).get('ffprobe'))
+    binary = configured_path(setting, 'tools/ffmpeg/bin/ffprobe.exe')
+    if setting or binary.exists():
+        expected = read(ROOT / 'media-toolchain.json')['files']['ffprobe.exe']
+        require(binary.is_file() and sha(binary) == expected,
+                'Configured ffprobe is missing or differs from its media lock')
+        return binary
+    legacy = Path(sys.prefix) / 'Library/bin/ffprobe.exe'
+    require(legacy.is_file(), 'Dedicated ffprobe required. Check the managed media configuration.')
+    return legacy
+
+
+def asset(source, name, suffix):
+    require(isinstance(name, str) and name, 'Expected a relative asset name')
+    win = PureWindowsPath(name)
+    require(not win.anchor and win.suffix.lower() == suffix and
+            all(part not in ('.', '..') and ':' not in part and
+                part.rstrip(' .') == part and part for part in name.replace(chr(92), '/').split('/')),
+            'Expected a portable relative ' + suffix + ' name')
+    relative = Path(*win.parts)
+    original = source / relative
+    require(original.is_file() and original.resolve().is_relative_to(source), 'Missing project asset')
+    return relative.as_posix()
+
+
 def cues(path, total):
     blocks = re.split(r'\n\s*\n', path.read_text(encoding='utf-8-sig').strip())
     previous = 0
@@ -27,29 +56,41 @@ def cues(path, total):
         match = re.fullmatch(r'(\d{2}):(\d{2}):(\d{2}),(\d{3}) --> (\d{2}):(\d{2}):(\d{2}),(\d{3})', lines[1])
         require(match, 'Invalid SRT timestamp')
         values = list(map(int, match.groups()))
+        require(all(v < 60 for v in (values[1], values[2], values[5], values[6])), 'Invalid SRT timestamp')
+        require(lines[2].strip(), 'Empty SRT caption')
         start, end = [(h*3600+m*60+s)*1000+ms for h,m,s,ms in (values[:4], values[4:])]
         require(previous <= start < end <= total/1000, 'SRT overlap or out of bounds')
         require(len(lines[2]) <= 14, 'Caption exceeds 14 characters')
         previous = end
     return len(blocks)
 
-def build(source, output):
+def build(source, output, *, media_bin=None):
+    source = Path(source).resolve()
+    output = Path(output)
     plan_path = source / 'import-plan.json'
     plan = json.loads(plan_path.read_text(encoding='utf-8-sig'))
     require(not output.exists(), 'Choose a new output directory')
-    probe = Path(sys.prefix)/'Library/bin/ffprobe.exe'
-    require(probe.is_file(), 'Dedicated environment ffprobe required')
+    require(isinstance(plan.get('video'), list) and plan['video'], 'At least one video segment required')
+    probe = media_probe(media_bin)
+    for key, suffix in [('audio', '.wav'), ('editable_subtitles', '.srt'), ('editable_title', '.srt')]:
+        plan[key] = asset(source, plan[key], suffix)
+    extras = [plan['audio'], plan['editable_subtitles'], plan['editable_title'],
+              asset(source, 'stems/dialogue.wav', '.wav'), asset(source, 'stems/bgm.wav', '.wav')]
+    require(len({item.casefold() for item in extras}) == len(extras), 'Duplicate editable asset name')
     cursor = 0
     verified = []
     for number, row in enumerate(plan['video'], 1):
         path = Path(row['file'])
         if not path.is_absolute():
             path = source/path
+            require(path.resolve().is_relative_to(source), 'Relative video must stay inside the project')
+        require(all(type(row[key]) is int for key in ('number', 'start_us', 'end_us')),
+                'Expected integer sequence numbers and microseconds')
         require(row['number'] == number and row['start_us'] == cursor, 'Sequence gap or overlap')
         duration = row['end_us']-cursor
         require(duration > 0 and row['speed'] == 1, 'Expected pretrimmed 1x media')
         require(sha(path) == row['sha256'], 'Source hash mismatch')
-        metadata = json.loads(subprocess.check_output([str(probe),'-v','error','-show_streams','-of','json',str(path)]))
+        metadata = json.loads(subprocess.check_output([str(probe),'-v','error','-show_streams','-of','json',str(path)], timeout=60))
         videos = [s for s in metadata['streams'] if s['codec_type']=='video']
         require(len(videos)==1 and not any(s['codec_type']=='audio' for s in metadata['streams']), 'Expected silent video')
         stream = videos[0]
@@ -75,16 +116,17 @@ def build(source, output):
         require(sha(destination)==row['sha256'], 'Copy hash mismatch')
         row['file']=relative.as_posix()
         files[relative.as_posix()]=row['sha256']
-    for name in [plan['audio'],plan['editable_subtitles'],plan['editable_title'],'stems/dialogue.wav','stems/bgm.wav']:
+    for name in extras:
         destination=output/name
-        destination.parent.mkdir(exist_ok=True)
-        if destination.suffix=='.srt':
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if destination.suffix.lower() == '.srt':
             destination.write_text((source/name).read_text(encoding='utf-8-sig'),encoding='utf-8-sig')
         else:
             shutil.copy2(source/name,destination)
         files[name]=sha(destination)
     plan.pop('source_edl',None)
-    plan['source_plan']=str(plan_path.resolve())
+    plan.pop('source_plan', None)
+    plan['source_plan_sha256'] = sha(plan_path)
     (output/'import-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf-8')
     with (output/'timeline.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
@@ -93,6 +135,7 @@ def build(source, output):
     report={'file_validation':'passed','duration_us':cursor,'video_segments':len(verified),'subtitle_cues':subtitle_count,'title_cues':title_count,'sha256':files,'native_draft_registered':False,'in_app_validation':'pending_user_import'}
     (output/'validation.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='sha256'}))
+    return report
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

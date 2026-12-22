@@ -12,8 +12,8 @@
       "bytes": 74
     },
     "assets/runtime/conda-win-64.lock.txt": {
-      "sha256": "8f28d82869f1b4da552d63814ca0ef322d11f3441766be4269c42f627e1bf68e",
-      "bytes": 10655
+      "sha256": "6eede6a78f182df9505d330efde4c2df69f97ba627312f24bb6273421a05b71c",
+      "bytes": 10698
     },
     "assets/runtime/config.example.env": {
       "sha256": "0c6b884fa413c7c676b90cf4e415c53f82a04c92c1998b912579ac9b44b41dd9",
@@ -60,16 +60,16 @@
       "bytes": 467
     },
     "assets/runtime/requirements-core.lock": {
-      "sha256": "8d41bdea423b4543471374cced8e1447f41b225a9ecfe0d76e7929b0a511da41",
-      "bytes": 44707
+      "sha256": "4f4d00a97e1086f3ff5ad3e7d5ecb8cc4868f7c11cbd7856e0339972d2ae7d06",
+      "bytes": 44398
     },
     "assets/runtime/requirements-music.lock": {
       "sha256": "83787a76b90984f975b5dea55f69af1dc6e61626a5a99d89bbeccc791357e651",
       "bytes": 4963
     },
     "assets/runtime/requirements-runtime.lock": {
-      "sha256": "ea6b12ed22310634f5db6a686cd56f60c7b39a46d30d1d2827ebb701a1049cd3",
-      "bytes": 217
+      "sha256": "a6cbba98ae775196aa2823b819606db7472e8923ccc26a1e5f60b05359efee87",
+      "bytes": 215
     },
     "assets/runtime/requirements-video.lock": {
       "sha256": "4b81b6b6a549771115529e6900b9589835cdbfff0c6acf179aef53d283b744d5",
@@ -80,16 +80,16 @@
       "bytes": 38
     },
     "assets/runtime/run.ps1": {
-      "sha256": "b6d90414a184aab98ffcada6786b5a30be1ba54f57bbd3e5d2ef07974f26e9d9",
-      "bytes": 2352
+      "sha256": "0ded701be9a1b0b292a918ece09870556f78d2c3a6d5887d75d517219dccd13a",
+      "bytes": 2471
     },
     "assets/runtime/runtime-manifest.json": {
-      "sha256": "7ba9903607497e86f0814586c98ca72812d9fbe0dfa2f303f68d059eff64b1ee",
-      "bytes": 26465
+      "sha256": "71db0a8175ee9edccc3760fe710e354f678a2d7fed0bbc039fcb7c85580e6466",
+      "bytes": 27016
     },
     "assets/runtime/scripts/build_import_package.py": {
-      "sha256": "638643e5cb20b5cf21b05426e354b0ceb0b035e6151d1e7cdbb1049e8166d93a",
-      "bytes": 5187
+      "sha256": "4f71c5b2b181d2ece1656ce87023a275750bf3fd9bbbe6a467cf2a2c628bd6e9",
+      "bytes": 7663
     },
     "assets/runtime/scripts/captions.py": {
       "sha256": "f3eb0cd8e4f61f2074300ac8d1f44edcc7e1095fc1e3f36eb56fb2baed91a728",
@@ -166,6 +166,10 @@
     "assets/runtime/scripts/test_cloud_smoke.py": {
       "sha256": "b1bb3bc3938d9d7d664f0c3c02495bc281a9dac2e01b2ae88c5d9cd8ead20617",
       "bytes": 2857
+    },
+    "assets/runtime/scripts/test_import_package.py": {
+      "sha256": "5c89ce62936454dbfc6e933ffb76a4975030beadc6f04595d852621589e0aa89",
+      "bytes": 5452
     },
     "assets/runtime/scripts/test_music.py": {
       "sha256": "e2300eb71a770ff2c4a5f0c2c74893c92a499d33b355dc6cdd01044df8db1cb5",
@@ -432,11 +436,11 @@
       "bytes": 1050
     },
     "delivery.json": {
-      "sha256": "e62ddc387b880949ce0fe0fed540ffdcd5c4fdece994fef571aced1e9d9cc91b",
-      "bytes": 8273
+      "sha256": "3f60e012393e4e7a34ee7b10ddfa5b1126b3e85869a37019ef50220a6a807b97",
+      "bytes": 8326
     },
     "LICENSE": {
-      "sha256": "6e611372e8a8ab7d7b9465e4078daac7521a821ad64dda994e11b304e0b6c266",
+      "sha256": "cce85114349ad8938a10b3884955f6409bb658f488ca67cf7619ba5877926712",
       "bytes": 1067
     },
     "references/audio.md": {
@@ -484,8 +488,8 @@
       "bytes": 2198
     },
     "SKILL.md": {
-      "sha256": "0c68ed30410acd99e0c5ca41dd09f5e04add715e2dd59c16153f4984a52c0f44",
-      "bytes": 3286
+      "sha256": "48fa01224992525a1aafdb933318fdcd5a6aa846a2b9f20259b93c4d991919c6",
+      "bytes": 4016
     },
     "THIRD_PARTY_NOTICES.md": {
       "sha256": "3dbb5350ac630cc70053b492944d4cc8b7ed652e4815802f31d33ad694dea763",

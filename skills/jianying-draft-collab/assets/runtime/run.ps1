@@ -28,6 +28,7 @@ if ($PipelineArgs.Count -gt 0) {
         'video' { $script='video.py'; $PipelineArgs=@($PipelineArgs | Select-Object -Skip 1) }
         'env' { $script='runtime_env.py'; $PipelineArgs=@($PipelineArgs | Select-Object -Skip 1) }
         'music' { $script='music.py'; $PipelineArgs=@($PipelineArgs | Select-Object -Skip 1) }
+        'import-package' { $script='build_import_package.py'; $PipelineArgs=@($PipelineArgs | Select-Object -Skip 1) }
         'doctor' { $script='runtime_env.py' }
     }
 }

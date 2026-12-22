@@ -1,7 +1,45 @@
 # Jianying Draft Collaboration
 
-[简体中文](README.md) · [Setup](docs/INSTALL.en.md) · [Windows VM checklist](docs/windows-vm-test.md) · [Native compatibility](skills/jianying-draft-collab/references/compatibility.md)
-[Release v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/releases/tag/v0.1.0) · [Windows CI](https://github.com/yuxuan6426/jianying-draft-collab/actions/runs/43722607443)
+[简体中文](README.md) · [Product tour](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en) · [Source lookup](docs/agent.en.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-en-dark.svg">
+  <img src="docs/reuse/cover-en-light.svg" width="100%" alt="Listen and hand off editable tracks · 12 s    /    48 kHz    /    30 fps">
+</picture>
+
+## Hand off music, narration and captions as separate tracks
+
+Build editable Jianying projects with Codex on Windows. Hear the music make space for narration, revise three cues and pass the clips, stems and edit points to another editor.
+
+**Try a twelve-second edit**　[Compare four tracks](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en#listen) · [Revise and save SRT](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en#edit) · [Rebuild and import](docs/lesson.en.md)
+
+Use current source and Python 3.11+ from the repository root. The first command downloads ten files. The second checks them offline. Confirm playback and saving in the target editor separately.
+
+```powershell
+python tools/lesson.py --fetch .local/jy-lesson
+python tools/lesson.py --check .local/jy-lesson
+```
+
+<details><summary>Check the score with an agent</summary>
+
+> Use a checkout of https://github.com/yuxuan6426/jianying-draft-collab. Read AGENTS.md, preserve local changes and run `python tools/reuse.py show score` at the root. Inspect the public score, recompute the duration and identify the excerpt used by the exercise. Cite the command and source lines. Identify anything unverified. Work only with the public exercise. Preserve personal media, drafts, tools and credentials. Leave the editor and cloud services closed.
+
+Local lookup requires Python 3.11+ and works offline.
+
+```sh
+python tools/reuse.py list
+python tools/reuse.py show score
+python tools/lesson.py
+```
+
+Four tracks, twelve seconds in the opening four bars, forty seconds overall. [Inspect source](https://github.com/yuxuan6426/jianying-draft-collab/blob/main/tools/lesson.py#L39)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [Tasks and checks](docs/agent.en.md)
+
+</details>
+
+[Setup](docs/INSTALL.en.md) · [Windows VM checklist](docs/windows-vm-test.md) · [Native compatibility](skills/jianying-draft-collab/references/compatibility.md)
+[Release v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/releases/tag/v0.1.0) · [Windows CI · v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/actions/runs/43722607443)
 
 
 ![Concept illustration of footage, original instruments and an editable timeline](docs/media/hero-en.webp)

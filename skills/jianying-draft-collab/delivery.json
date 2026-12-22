@@ -44,6 +44,7 @@
     "assets/runtime/scripts/replay_recorded.py",
     "assets/runtime/scripts/runtime_env.py",
     "assets/runtime/scripts/test_cloud_smoke.py",
+    "assets/runtime/scripts/test_import_package.py",
     "assets/runtime/scripts/test_music.py",
     "assets/runtime/scripts/test_music_video.py",
     "assets/runtime/scripts/test_native_bridge.py",

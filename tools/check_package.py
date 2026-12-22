@@ -9,11 +9,21 @@ def main():
     errors=[];m=json.loads((ROOT/'skill-manifest.json').read_text(encoding='utf-8-sig'));skill=ROOT/'skills'/m['skill']
     for rel,row in m['files'].items():
         p=skill/rel
-        if not p.is_file()or sha(p)!=row['sha256']:errors.append('Skill hash mismatch: '+rel)
+        if not p.is_file() or p.stat().st_size != row['bytes'] or sha(p)!=row['sha256']:errors.append('Skill hash mismatch: '+rel)
     rt=skill/'assets/runtime';rm=json.loads((rt/'runtime-manifest.json').read_text(encoding='utf-8-sig'))
     for rel,row in rm['files'].items():
         p=rt/rel
         if not p.is_file()or sha(p)!=row['sha256']:errors.append('Runtime hash mismatch: '+rel)
+    from refresh_manifests import eligible
+    expected = {p.relative_to(skill).as_posix() for p in skill.rglob('*') if eligible(p, skill)}
+    if expected != set(m['files']):
+        errors.append('Skill inventory mismatch. Review the tree before refreshing manifests.')
+    delivered = json.loads((skill / 'delivery.json').read_text(encoding='utf-8-sig'))['files']
+    if len(set(delivered)) != len(delivered) or set(delivered) != expected - {'delivery.json'}:
+        errors.append('Delivery inventory mismatch')
+    runtime_files = {p.relative_to(rt).as_posix() for p in rt.rglob('*') if eligible(p, rt)}
+    if set(rm['files']) != runtime_files - {'runtime-manifest.json'}:
+        errors.append('Runtime inventory mismatch')
     checked=0
     for p in ROOT.rglob('*'):
         if not p.is_file()or any(x in p.relative_to(ROOT).parts for x in ['.git','.local','__pycache__']):continue

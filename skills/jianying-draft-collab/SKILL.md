@@ -21,6 +21,12 @@ description: Create or revise editable Jianying Pro drafts from real footage on 
 - **已有草稿**：[draft.md](references/draft.md)。从最后保存的完整副本建立独立项目，保留用户编辑、未知字段与旧版本；不以旧制作计划覆盖用户时间线。
 - **交付／扫尾**：[storage-and-handoff.md](references/storage-and-handoff.md)。核对归档、引用和源稳定性后，清理本任务临时副本，保留共享环境与凭据。
 
+## 独立导入包 / Portable import folder
+
+在已获授权且通过媒体环境检查的项目上，运行 `run.ps1 import-package <source> <new-folder>`。源目录使用已审阅的 `import-plan.json` 和相对路径的独立音轨、标题、字幕。核对 `timeline.csv` 与 `validation.json`，回读素材，保留原项目。文件验收后另行复核编辑器导入和重开。练习见[双语试听页](https://yuxuan6426.github.io/jianying-draft-collab/)。
+
+Use a new output folder and an approved input plan. Preserve the original, validate the portable media, then check import and reopening separately on the recipient's editor. [Listening exercise](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en)
+
 ## 完成标准
 
 默认交付普通目录中的导入包、可编辑草稿和完整预览；封面、发布文案、演示文稿等按任务添加。记录文件与素材检查、完整解码和原生读取证据；界面播放、用户导出和听感评价分别记录。最终链接指向已验证归档。

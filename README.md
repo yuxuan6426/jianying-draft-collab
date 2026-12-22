@@ -1,7 +1,45 @@
 # 剪映草稿协作
 
-[English](README.en.md) · [安装与配置](docs/INSTALL.md) · [虚拟机验收](docs/windows-vm-test.md) · [版本适配](skills/jianying-draft-collab/references/compatibility.md)
-[发行版 v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/releases/tag/v0.1.0) · [Windows CI](https://github.com/yuxuan6426/jianying-draft-collab/actions/runs/43722607443)
+[English](README.en.md) · [产品与用法](https://yuxuan6426.github.io/jianying-draft-collab/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="分轨试听与可编辑交接 · 12 s    /    48 kHz    /    30 fps">
+</picture>
+
+## 把配乐、旁白和字幕分开交给下一位剪辑师
+
+在 Windows 上用 Codex 做可继续编辑的剪映工程。先听一段配乐怎样给旁白让位，改三条字幕，再把视频、分轨和时间线交给下一位剪辑师。
+
+**先用 12 秒练习**　[听四条音轨](https://yuxuan6426.github.io/jianying-draft-collab/#listen) · [改字幕并保存 SRT](https://yuxuan6426.github.io/jianying-draft-collab/#edit) · [复算与导入说明](docs/lesson.md)
+
+当前源码提供独立练习。Python 3.11 以上，在仓库根目录执行第一条命令联网下载 10 个文件，第二条可离线复查。导入后要单独确认编辑器播放和保存。
+
+```powershell
+python tools/lesson.py --fetch .local/jy-lesson
+python tools/lesson.py --check .local/jy-lesson
+```
+
+<details><summary>交给 Agent 复核公开乐谱</summary>
+
+> 使用 https://github.com/yuxuan6426/jianying-draft-collab 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python tools/reuse.py show score`。只读取公开乐谱，复算小节、尾音和总时长，指出练习用到哪一段。附上命令、源文件和行号，标明未核实项。只使用仓库公开样例。保留用户素材、草稿、工具与凭据，不启动编辑器或云服务。
+
+本地检索仅需 Python 3.11+，无需联网。
+
+```sh
+python tools/reuse.py list
+python tools/reuse.py show score
+python tools/lesson.py
+```
+
+四条轨道，开头四小节共 12 秒，整首 40 秒。 [查看源文件](https://github.com/yuxuan6426/jianying-draft-collab/blob/main/tools/lesson.py#L39)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
+</details>
+
+[安装与配置](docs/INSTALL.md) · [虚拟机验收](docs/windows-vm-test.md) · [版本适配](skills/jianying-draft-collab/references/compatibility.md)
+[发行版 v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/releases/tag/v0.1.0) · [Windows CI · v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/actions/runs/43722607443)
 
 
 ![实拍、原创器乐与可编辑时间线的概念插画](docs/media/hero-zh.webp)
