@@ -138,4 +138,6 @@ The first release includes automated checks, a Windows installation workflow and
 
 Report versions, task type, failed stage and sanitized diagnostics. Keep local adapter evidence, but do not upload private drafts, secrets or editor binaries. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Featured as a complex multimodal pipeline practice in **[ShengSheng · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** (see [`Monica-423/jianying-editing-suite`](https://github.com/Monica-423/jianying-editing-suite) for the next-generation 9-skill suite).
+
 Original code is [MIT](LICENSE); dependencies retain their terms in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Jianying Pro is separately installed and licensed. This project is not affiliated with its publisher.

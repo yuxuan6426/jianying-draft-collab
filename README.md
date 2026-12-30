@@ -137,4 +137,6 @@ flowchart LR
 
 报告问题时提供工具版本、任务类型、失败阶段及脱敏诊断；保留本地适配回执，避免上传原草稿、密钥或应用文件。贡献步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+本项目同时作为 **[生生 · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** 的复杂多模态产线旗舰实践（新一代 9 技能组合套件见 [`Monica-423/jianying-editing-suite`](https://github.com/Monica-423/jianying-editing-suite)）。
+
 自有代码采用 [MIT](LICENSE)，第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。剪映专业版由接收者自行安装授权，本项目与剪映官方无隶属关系。
