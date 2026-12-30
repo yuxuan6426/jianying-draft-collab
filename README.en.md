@@ -1,127 +1,74 @@
-# Jianying Draft Collaboration
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-en-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/reuse/cover-en-light.svg" />
+    <img alt="Jianying Draft Collaboration — Editable Multitrack Timelines, Original Instrumental BGM & Narration-Aware Mixing" src="docs/reuse/cover-en-light.svg" width="100%" />
+  </picture>
+</p>
 
-[简体中文](README.md) · [Product tour](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en) · [Source lookup](docs/agent.en.md) · [Agent](AGENTS.md)
+<p align="center">
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://yuxuan6426.github.io/jianying-draft-collab/?lang=en">Interactive Track Demo</a> · <a href="docs/INSTALL.en.md">Setup Guide</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md">ShengSheng · Eve of RSI (ASC 2.0)</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-en-dark.svg">
-  <img src="docs/reuse/cover-en-light.svg" width="100%" alt="Listen and hand off editable tracks · 12 s    /    48 kHz    /    30 fps">
-</picture>
+<p align="center">
+  <img alt="Release v0.1.0" src="https://img.shields.io/badge/Release-v0.1.0-C2410C?style=flat-square" />
+  <img alt="Windows 11 x64" src="https://img.shields.io/badge/Platform-Windows%2011%20x64-1E3A5F?style=flat-square" />
+  <img alt="48kHz Multi-Track" src="https://img.shields.io/badge/Audio-48kHz%20Stems%20%2B%20Ducking-0F172A?style=flat-square" />
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" />
+</p>
 
-## Hand off music, narration and captions as separate tracks
+---
 
-Build editable Jianying projects with Codex on Windows. Hear the music make space for narration, revise three cues and pass the clips, stems and edit points to another editor.
+> **"Hand off music, narration, captions, and footage as editable tracks—never a flattened dead-end render."**
+>
+> **Nothing breaks human-AI video collaboration faster than opening an AI rough cut in Jianying Pro only to find music drowning out narration, merged audio stems, or your own timeline edits wiped on the next pass.**
 
-**Try a twelve-second edit**　[Compare four tracks](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en#listen) · [Revise and save SRT](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en#edit) · [Rebuild and import](docs/lesson.en.md)
+In real editing workflows, the agent accelerates assembly, original instrumental scoring, and caption timing while the human editor refines pacing and polish. That handoff only works when the artifact is a **clean, multitrack, revision-safe native Jianying Pro draft**.
 
-Use current source and Python 3.11+ from the repository root. The first command downloads ten files. The second checks them offline. Confirm playback and saving in the target editor separately.
+**Jianying Draft Collaboration (`jianying-draft-collab`)** turns real footage into **editable Jianying Pro drafts, portable import folders, and rendered previews on Windows 11 x64**—rendering BGM from editable note scores with sampled instruments (master + MIDI + stems), ducking automatically under narration, and validating native editor write safety before touching any user project.
 
-```powershell
-python tools/lesson.py --fetch .local/jy-lesson
-python tools/lesson.py --check .local/jy-lesson
-```
+## Why Use It? Five Concrete Benefits
 
-<details><summary>Check the score with an agent</summary>
+| The Pain You Hit Today | How `jianying-draft-collab` Solves It | What You Gain Immediately |
+| :--- | :--- | :--- |
+| **1. AI exports a flat MP4 you cannot tweak** | Builds native multitrack Jianying drafts & import folders with separate video, voice, BGM stems, and captions | **Clean human handoff**: open in Jianying Pro to refine cuts—or replace BGM alone without touching narration bytes or timeline edits |
+| **2. BGM overpowers voice or cuts abruptly** | Renders editable scores via FluidSynth and ducks music by speech & caption activity (~26 dB target separation, P10 ≥ 24 dB, ≤ −1 dBTP) | **Restrained, measurable mix**: stays quiet under narration and rises smoothly across longer observation gaps |
+| **3. Fragile Python / FFmpeg / SoundFont setup** | `install.ps1` provisions isolated video & music runtimes under `%LOCALAPPDATA%\JianyingDraftCollab` (no preinstalled Python/Conda/FFmpeg needed) | **Zero-prereq local start**: validate the entire local pipeline via key-free `env smoke --local-only` before configuring any cloud API |
+| **4. Editor updates break draft scripts** | Reuses your verified installed Jianying version; validates protocol adapters on isolated drafts and binds device fingerprints | **Protects existing projects**: never hijacks a running editor UI and waits for clean exit before registering drafts |
+| **5. Hard to judge output before installing** | Ships a 12-second 4-track public fixture (`tools/lesson.py`, `demo.mp4`, `music.mp3`) plus VM verification checklists | **Hear before you install**: test narration-aware ducking and SRT editing online in 30 seconds |
 
-> Use a checkout of https://github.com/yuxuan6426/jianying-draft-collab. Read AGENTS.md, preserve local changes and run `python tools/reuse.py show score` at the root. Inspect the public score, recompute the duration and identify the excerpt used by the exercise. Cite the command and source lines. Identify anything unverified. Work only with the public exercise. Preserve personal media, drafts, tools and credentials. Leave the editor and cloud services closed.
+## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
-Local lookup requires Python 3.11+ and works offline.
-
-```sh
-python tools/reuse.py list
-python tools/reuse.py show score
-python tools/lesson.py
-```
-
-Four tracks, twelve seconds in the opening four bars, forty seconds overall. [Inspect source](https://github.com/yuxuan6426/jianying-draft-collab/blob/main/tools/lesson.py#L39)
-
-[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [Tasks and checks](docs/agent.en.md)
-
-</details>
-
-[Setup](docs/INSTALL.en.md) · [Windows VM checklist](docs/windows-vm-test.md) · [Native compatibility](skills/jianying-draft-collab/references/compatibility.md)
-[Release v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/releases/tag/v0.1.0) · [Windows CI · v0.1.0](https://github.com/yuxuan6426/jianying-draft-collab/actions/runs/43722607443)
-
-
-![Concept illustration of footage, original instruments and an editable timeline](docs/media/hero-en.webp)
-
-A Codex skill for turning real footage into **editable Jianying Pro drafts, import folders and complete previews on Windows**. It also revises saved drafts, replaces BGM while preserving user edits, and archives the final exported result.
-
-Music is authored as editable notes, rendered with sampled instruments, and delivered as MIDI, stems and a narration-aware mix. Production starts after task-specific checks; native compatibility is verified on the recipient's installed editor.
-
-## See the result
-
-![Actual rendering of the public synthetic test fixture and its narration-aware music envelope](docs/media/demo.gif)
-
-[Play the public sample](docs/media/demo.mp4) · [Hear the original instrumental](docs/media/music.mp3)
-
-This purpose-made synthetic fixture demonstrates local media and music processing. It is not a filmed experiment or an editor screenshot. See [asset sources](docs/media/README.md).
-
-## Start from scratch
-
-You need **Windows 11 x64, Codex and your own installed Jianying Pro**. Initial setup downloads managed dependencies. Preinstalled Python, Conda, Git, FFmpeg and a D: drive are not required.
-
-1. Download and extract this repository, or clone it. Open PowerShell in its root.
-2. Install:
-
-```powershell
-powershell -NoProfile -File .\install.ps1
-```
-
-The installer deploys the skill and prepares separate video and music environments plus selected sound banks under `%LOCALAPPDATA%\JianyingDraftCollab`. Set `-RuntimeRoot` or `-SkillRoot` to choose other locations. Existing configuration is preserved and modified managed files are reported as conflicts.
-
-3. Check the local setup and render a sample without API keys:
-
-```powershell
-$runtime = Join-Path $env:LOCALAPPDATA 'JianyingDraftCollab'
-& "$runtime\run.ps1" env doctor --task install --details
-& "$runtime\run.ps1" env smoke --local-only --output "$runtime\checks\first-smoke"
-```
-
-4. Ask Codex:
+Paste the prompt below into **Codex / Antigravity / Claude Code** to audit the public 12-second score offline or assemble an editable draft from your footage folder:
 
 ```text
-Use $jianying-draft-collab on my footage folder.
-Check the required environment and native editor capabilities before production.
-Deliver an editable draft and preview. Write restrained melodic instrumental BGM,
-keep it quiet under narration, and let it rise gently in longer observation gaps.
+Use jianying-draft-collab to audit the public 12-second four-track score offline (or build an editable Jianying Pro draft from my footage folder).
+
+[Reference Paths]
+- Repository: https://github.com/yuxuan6426/jianying-draft-collab
+- Setup Guide: https://github.com/yuxuan6426/jianying-draft-collab/blob/main/docs/INSTALL.en.md
+- BGM & Ducking Spec: https://github.com/yuxuan6426/jianying-draft-collab/blob/main/skills/jianying-draft-collab/references/bgm.md
+- Agent Conventions: https://github.com/yuxuan6426/jianying-draft-collab/blob/main/AGENTS.md
+
+[Steps]
+1. Clone and read AGENTS.md (preserve my source footage, existing drafts, and credentials; never trigger paid services or hijack an open Jianying window).
+2. For offline review first: run `python tools/reuse.py show score` and `python tools/lesson.py` at repo root and report track count, excerpt duration (12s), and full score length (40s).
+3. For full Windows 11 x64 production: run `install.ps1`, run `env doctor --task install --details` and key-free `env smoke --local-only`, verify native draft read/write compatibility in isolation, then assemble the editable draft, BGM stems, and preview.
+4. Report verification receipts, audio separation metrics, and draft bundle paths for final playback review in Jianying Pro.
 ```
 
-[Setup and recovery](docs/INSTALL.en.md) covers caches, offline operation and diagnostics. Follow your organization's process if script execution is restricted.
+## How It Works (Pipeline & Boundaries)
 
-## Requirements by capability
-
-| Capability | Requirement |
-|---|---|
-| Media, instrumental BGM, mixing and key-free sample | Managed Python, FFmpeg, FluidSynth and selected sound banks; local CPU rendering |
-| New narration, speech recognition and visual analysis | Recipient's own Agent Plan credentials and service access |
-| New explanatory image pages | Connected host Chrome, signed-in ChatGPT, Create image and original download access |
-| Native draft creation and editing | Isolated read/write/reopen validation on the installed Jianying version |
-| Final closeout | Actual export, latest saved draft and complete media references |
-
-Configure the runtime's `.env`; process variables take precedence. Setup ships an empty-key template. Configuration, successful cloud calls, browser access and real image generation are separate checks. Ordinary doctor makes no cloud requests.
-
-## Coordinated background music
-
-Choose an original score, an audio file, or no BGM. Codex writes a theme, form and performance to suit the picture; a pinned renderer produces the master, MIDI and stems. Mixing protects both caption spans and actual audio activity, holds the bed down across short pauses and restores it gently in longer observation gaps.
-
-The teaching preset targets about 26 dB of narration-to-music separation in active windows, with a P10 acceptance threshold of 24 dB and a mix true peak at or below −1 dBTP. Settings are configurable. Measurements and listener feedback are recorded separately. A BGM-only revision preserves narration bytes and the user's timeline.
-
-[Music workflow and outputs](skills/jianying-draft-collab/references/bgm.md)
-
-## Keep your working editor version
-
-The skill reuses an installed, verified editor and does not upgrade or downgrade it. A known protocol takes the fast path. If the interface changes, Codex inspects local evidence and converges on an adapter in an isolated draft before enabling the operations this task needs.
-
-Local evidence is bound to executable and adapter fingerprints. Changes invalidate it. Version numbers and DLL presence alone do not prove write compatibility. Drafts, proprietary binaries and adaptation records stay on the recipient's device.
-
-## Data flow
+<p align="center">
+  <img src="docs/media/hero-en.webp" alt="Concept illustration of footage, original instruments and an editable timeline" width="88%" />
+</p>
 
 ```mermaid
 flowchart LR
   A[Footage and brief] --> B[Task preflight]
-  B --> C[Codex planning and evidence]
-  C --> D[Agent Plan voice and vision]
-  C --> E[Chrome Create image]
+  B --> C[Agent planning and evidence]
+  C --> D[Voice and vision analysis]
+  C --> E[Explanatory image pages]
   C --> F[Local score and sampled instruments]
   D --> G[Media and narration-aware mix]
   E --> G
@@ -130,14 +77,48 @@ flowchart LR
   H --> I[Reference checks and archive]
 ```
 
-Originals, previous versions and user edits are preserved. The workflow does not take over the editor UI; registering a new project waits for the editor to exit naturally. New explanatory image pages use Chrome Create image. Evidence frames, subtitle tracks and numerical test fixtures keep their distinct roles.
+1. **Tiered Capabilities**: Local media processing, original instrumental BGM, and mixing run CPU-only with zero API keys; cloud narration/vision read user-provided `.env` keys strictly on demand.
+2. **Editable Music, Measurable Mix**: Scores compile into master WAV, MIDI, and stems with documented narration separation (~26 dB target, P10 ≥ 24 dB, true peak ≤ −1 dBTP).
+3. **Isolated Native Compatibility**: Tests draft read/write/reopen against your installed Jianying Pro in isolation first, preserving all originals and manual edits.
 
-## Validation and contributions
+## Public Sample & 12-Second Interactive Exercise
 
-The first release includes automated checks, a Windows installation workflow and a [VM checklist](docs/windows-vm-test.md). Local, CI, relocated-directory and recipient-VM evidence are recorded separately in [validation status](docs/VALIDATION.md).
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Public synthetic test fixture preview with narration-aware music envelope" width="76%" />
+</p>
 
-Report versions, task type, failed stage and sanitized diagnostics. Keep local adapter evidence, but do not upload private drafts, secrets or editor binaries. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Try online**: [Compare 4 tracks](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en#listen) · [Edit & save SRT](https://yuxuan6426.github.io/jianying-draft-collab/?lang=en#edit) · [Rebuild & import guide](docs/lesson.en.md)
+- **Play synthetic fixture**: [Watch sample MP4](docs/media/demo.mp4) · [Hear instrumental MP3](docs/media/music.mp3) · [Asset provenance](docs/media/README.md)
 
-Featured as a complex multimodal pipeline practice in **[ShengSheng · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** (see [`Monica-423/jianying-editing-suite`](https://github.com/Monica-423/jianying-editing-suite) for the next-generation 9-skill suite).
+## 3-Minute Quickstart (Windows 11 x64)
 
-Original code is [MIT](LICENSE); dependencies retain their terms in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Jianying Pro is separately installed and licensed. This project is not affiliated with its publisher.
+```powershell
+# 1. Clone and provision isolated runtimes (no preinstalled Python / Conda / FFmpeg needed)
+git clone https://github.com/yuxuan6426/jianying-draft-collab.git
+cd jianying-draft-collab
+powershell -NoProfile -File .\install.ps1
+
+# 2. Run local diagnostics and key-free smoke render
+$runtime = Join-Path $env:LOCALAPPDATA 'JianyingDraftCollab'
+& "$runtime\run.ps1" env doctor --task install --details
+& "$runtime\run.ps1" env smoke --local-only --output "$runtime\checks\first-smoke"
+
+# 3. Optional: offline 12-second 4-track verification (Python 3.11+)
+python tools/lesson.py --fetch .local/jy-lesson
+python tools/lesson.py --check .local/jy-lesson
+```
+
+## Documentation
+
+| Document | Scope |
+| :--- | :--- |
+| [docs/INSTALL.en.md](docs/INSTALL.en.md) | Isolated runtime setup, offline cache, recovery & diagnostics |
+| [skills/jianying-draft-collab/references/bgm.md](skills/jianying-draft-collab/references/bgm.md) | Score rendering, stem delivery & narration-ducking acceptance |
+| [skills/jianying-draft-collab/references/compatibility.md](skills/jianying-draft-collab/references/compatibility.md) | Installed Jianying compatibility checks & device fingerprinting |
+| [docs/VALIDATION.md](docs/VALIDATION.md) · [docs/windows-vm-test.md](docs/windows-vm-test.md) | Local, CI, and clean-VM recipient verification checklists |
+| [docs/agent.en.md](docs/agent.en.md) · [agent.json](agent.json) · [llms.txt](llms.txt) | Offline source lookup and machine-readable indexes |
+
+## License & Ecosystem
+
+- **License**: Original code under **[MIT License](LICENSE)**; third-party notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Jianying Pro is separately installed and licensed; this project is not affiliated with its publisher.
+- **Ecosystem**: Featured as a complex multimodal pipeline practice in **[ShengSheng · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)**, paired with [`teaching-experiment-video`](https://github.com/yuxuan6426/teaching-experiment-video) and the next-generation 9-skill suite [`Monica-423/jianying-editing-suite`](https://github.com/Monica-423/jianying-editing-suite).
